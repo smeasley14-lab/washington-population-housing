@@ -1,0 +1,15 @@
+import "washington.malloy"
+
+run: county_year -> {
+  where: `year` = 2010 or `year` = 2025
+  group_by: region, `year`
+  aggregate: total_population, total_housing_units
+  order_by: region, `year`
+}
+
+run: county_year -> {
+  group_by: county, fips, region
+  aggregate: reported_values, average_home_value, minimum_home_value, maximum_home_value
+  order_by: county
+  limit: 39
+}

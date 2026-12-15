@@ -1,0 +1,13 @@
+{
+  "name": "washington-population-housing",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node build.cjs --check"
+  },
+  "dependencies": {
+    "@malloydata/db-duckdb": "0.0.443",
+    "@malloydata/malloy": "0.0.443",
+    "csv-parse": "5.6.0"
+  }
+}

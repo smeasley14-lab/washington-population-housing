@@ -1,0 +1,17 @@
+// One row per county and year. Group or filter by year before summing stocks.
+// The CSV supplies county, region, year, county_fips, population,
+// housing_units and zhvi_december_usd as dimensions.
+source: county_year is duckdb.table('wa_county_housing_2010_2025.csv') extend {
+  where: `year` >= 2010 and `year` <= 2025
+  dimension:
+    fips is county_fips::string
+    home_value_usd is zhvi_december_usd
+  measure:
+    total_population is population.sum()
+    total_housing_units is housing_units.sum()
+    // Unweighted December observations. Missing values stay null.
+    average_home_value is home_value_usd.avg()
+    minimum_home_value is home_value_usd.min()
+    maximum_home_value is home_value_usd.max()
+    reported_values is count() { where: home_value_usd is not null }
+}

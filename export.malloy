@@ -1,0 +1,18 @@
+import "washington.malloy"
+
+run: county_year -> {
+  group_by: county, region, `year`, county_fips is fips
+  aggregate:
+    population is total_population
+    housing_units is total_housing_units
+    zhvi_december_usd is average_home_value
+  order_by: county, `year`
+  limit: 625
+}
+
+run: county_year -> {
+  group_by: region, `year`
+  aggregate: total_population, total_housing_units
+  order_by: region, `year`
+  limit: 49
+}
